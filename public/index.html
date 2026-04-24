@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Our CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── HERO SECTION ── -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-tag">The People Behind the Product</span>
+      <h1 class="hero-title">Meet Our <em>Team</em></h1>
+      <p class="hero-sub">A group of passionate creators, builders, and thinkers working together to make great things happen.</p>
+    </div>
+  </header>
+
+  <!-- ── CONTROLS ── -->
+  <section class="controls">
+    <div class="container">
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search by name…" autocomplete="off" />
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-btns" id="filterBtns">
+        <button class="filter-btn active" data-role="all">All</button>
+        <button class="filter-btn" data-role="Frontend Developer">Frontend Dev</button>
+        <button class="filter-btn" data-role="Backend Developer">Backend Dev</button>
+        <button class="filter-btn" data-role="UI/UX Designer">Designer</button>
+        <button class="filter-btn" data-role="Project Manager">Manager</button>
+        <button class="filter-btn" data-role="Full Stack Developer">Full Stack</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── TEAM GRID ── -->
+  <main class="main-section">
+    <div class="container">
+      <div class="team-grid" id="teamGrid">
+        <!-- Cards injected by JS -->
+      </div>
+      <p class="no-result hidden" id="noResult">No team members found.</p>
+    </div>
+  </main>
+
+  <!-- ── MODAL ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose"><i class="fa fa-times"></i></button>
+      <div class="modal-inner" id="modalInner">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Our JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

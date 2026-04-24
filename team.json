@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "name": "Ali Khan",
+    "role": "Frontend Developer",
+    "image_url": "https://i.pravatar.cc/300?img=11",
+    "bio": "Expert in React and modern UI design. Loves crafting pixel-perfect interfaces with smooth animations.",
+    "social_links": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Sara Ahmed",
+    "role": "UI/UX Designer",
+    "image_url": "https://i.pravatar.cc/300?img=47",
+    "bio": "Passionate about user experience and visual storytelling. Specialized in Figma and design systems.",
+    "social_links": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Hamza Malik",
+    "role": "Backend Developer",
+    "image_url": "https://i.pravatar.cc/300?img=12",
+    "bio": "Node.js and Python enthusiast. Builds scalable APIs and loves database optimization.",
+    "social_links": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Ayesha Raza",
+    "role": "Project Manager",
+    "image_url": "https://i.pravatar.cc/300?img=45",
+    "bio": "Agile-certified PM with 5 years of experience. Keeps teams aligned and projects on track.",
+    "social_links": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Usman Tariq",
+    "role": "Full Stack Developer",
+    "image_url": "https://i.pravatar.cc/300?img=33",
+    "bio": "MERN stack developer with a keen eye for performance. Open-source contributor and tech blogger.",
+    "social_links": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Zara Hussain",
+    "role": "UI/UX Designer",
+    "image_url": "https://i.pravatar.cc/300?img=44",
+    "bio": "Creative designer who turns complex ideas into elegant solutions. Expert in Illustrator and Framer.",
+    "social_links": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Bilal Sheikh",
+    "role": "Frontend Developer",
+    "image_url": "https://i.pravatar.cc/300?img=18",
+    "bio": "Vue.js and Tailwind specialist. Focuses on accessibility and cross-browser compatibility.",
+    "social_links": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Nadia Qureshi",
+    "role": "Project Manager",
+    "image_url": "https://i.pravatar.cc/300?img=48",
+    "bio": "Strategic thinker and communicator. Bridges the gap between technical teams and stakeholders.",
+    "social_links": {
+      "github": "https://github.com",
+      "linkedin": "https://linkedin.com"
+    }
+  }
+]
