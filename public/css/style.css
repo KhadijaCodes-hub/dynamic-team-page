@@ -1,8 +1,4 @@
-/* ════════════════════════════════════════
-   style.css — Dynamic Team Page
-   ════════════════════════════════════════ */
-
-/* ── CSS Variables ── */
+/* CSS Variables */
 :root {
   --bg:        #0b0c10;
   --surface:   #13151c;
@@ -19,7 +15,6 @@
   --trans:     0.35s cubic-bezier(.4,0,.2,1);
 }
 
-/* ── Reset ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -30,16 +25,13 @@ body {
   overflow-x: hidden;
 }
 
-/* ── Container ── */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* ════════════════════════════════════════
-   HERO
-   ════════════════════════════════════════ */
+/* HERO */
 .hero {
   position: relative;
   padding: 120px 24px 90px;
@@ -107,9 +99,7 @@ body {
   animation: fadeUp 0.7s 0.2s ease both;
 }
 
-/* ════════════════════════════════════════
-   CONTROLS (Search + Filter)
-   ════════════════════════════════════════ */
+/* CONTROLS (Search + Filter) */
 .controls {
   padding: 20px 0 40px;
   position: sticky;
@@ -194,9 +184,7 @@ body {
   font-weight: 700;
 }
 
-/* ════════════════════════════════════════
-   TEAM GRID
-   ════════════════════════════════════════ */
+/* TEAM GRID */
 .main-section { padding-bottom: 100px; }
 
 .team-grid {
@@ -205,7 +193,7 @@ body {
   gap: 28px;
 }
 
-/* ── Card ── */
+/* Card */
 .team-card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -325,7 +313,7 @@ body {
   transform: translateY(-2px);
 }
 
-/* ── No Result ── */
+/* No Result */
 .no-result {
   text-align: center;
   color: var(--muted);
@@ -336,7 +324,7 @@ body {
 
 .hidden { display: none !important; }
 
-/* ── Loading Skeleton ── */
+/* Loading Skeleton */
 .skeleton {
   background: var(--card);
   border: 1px solid var(--border);
@@ -360,9 +348,7 @@ body {
 .skeleton-line.medium { width: 80%; }
 .skeleton-line.long { width: 95%; }
 
-/* ════════════════════════════════════════
-   MODAL
-   ════════════════════════════════════════ */
+/* MODAL */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -486,9 +472,7 @@ body {
   border-color: var(--accent);
 }
 
-/* ════════════════════════════════════════
-   ANIMATIONS
-   ════════════════════════════════════════ */
+/* ANIMATIONS */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -503,16 +487,9 @@ body {
   50%       { opacity: 0.55; }
 }
 
-/* ════════════════════════════════════════
-   RESPONSIVE — Mobile First
-   320px  → xs  (small phones)
-   480px  → sm  (large phones)
-   768px  → md  (tablets portrait)
-   1024px → lg  (tablets landscape / small laptop)
-   1280px → xl  (desktop)
-   ════════════════════════════════════════ */
+/* RESPONSIVE — Mobile First */
 
-/* ── XS: 320px–479px (small phones) ── */
+/* 320px–479px (small phones) */
 @media (max-width: 479px) {
   /* Hero */
   .hero {
@@ -558,7 +535,6 @@ body {
     font-size: 0.8rem;
   }
 
-  /* Grid — flexbox single column, truly centered */
   .team-grid {
     display: flex;
     flex-direction: column;
@@ -573,7 +549,6 @@ body {
   .card-body { padding: 16px 18px 18px; }
   .card-name { font-size: 1.1rem; }
 
-  /* Modal — full screen bottom sheet */
   .modal-overlay {
     align-items: flex-end;
     padding: 0;
@@ -592,7 +567,7 @@ body {
   .modal-socials a { justify-content: center; padding: 12px 20px; }
 }
 
-/* ── SM-LOW: 480px–630px — single centered column ── */
+/* 480px–630px — single centered column */
 @media (min-width: 480px) and (max-width: 630px) {
   .hero { padding: 80px 20px 60px; }
   .hero-title { font-size: 2.2rem; }
@@ -606,7 +581,6 @@ body {
   }
   .search-wrap { max-width: 100%; min-width: unset; }
 
-  /* Filter buttons wrap to next row — no overflow */
   .filter-btns {
     flex-wrap: wrap;
     gap: 8px;
@@ -619,7 +593,6 @@ body {
     padding: 7px 14px;
   }
 
-  /* Grid: flexbox column so align-items:center works perfectly */
   .team-grid {
     display: flex;
     flex-direction: column;
@@ -647,7 +620,7 @@ body {
   .modal-socials { flex-wrap: wrap; }
 }
 
-/* ── SM-HIGH: 631px–767px — 2 columns ── */
+/* 631px–767px */
 @media (min-width: 631px) and (max-width: 767px) {
   .hero { padding: 80px 20px 60px; }
   .hero-title { font-size: 2.4rem; }
@@ -670,7 +643,6 @@ body {
   .filter-btns::-webkit-scrollbar { display: none; }
   .filter-btn { white-space: nowrap; flex-shrink: 0; }
 
-  /* 2 equal columns */
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
@@ -686,7 +658,7 @@ body {
   .modal-socials { flex-wrap: wrap; }
 }
 
-/* ── MD: 768px–1023px (tablets portrait) ── */
+/* 768px–1023px */
 @media (min-width: 768px) and (max-width: 1023px) {
   /* Hero */
   .hero { padding: 100px 32px 70px; }
@@ -709,7 +681,6 @@ body {
     gap: 8px;
   }
 
-  /* Grid — 2–3 columns */
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 22px;
@@ -724,7 +695,7 @@ body {
   .modal-name { font-size: 1.7rem; }
 }
 
-/* ── LG: 1024px–1279px (tablets landscape / small laptop) ── */
+/* 1024px–1279px */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .hero { padding: 110px 32px 80px; }
   .hero-title { font-size: 4rem; }
@@ -732,7 +703,6 @@ body {
   .controls .container { gap: 16px; }
   .search-wrap { max-width: 280px; }
 
-  /* Grid — 3 columns */
   .team-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
@@ -741,14 +711,13 @@ body {
   .modal-box { max-width: 540px; }
 }
 
-/* ── XL: 1280px+ (desktop) ── */
+/* 1280px+ (desktop) */
 @media (min-width: 1280px) {
   .hero { padding: 130px 40px 100px; }
 
   .controls .container { gap: 20px; }
   .search-wrap { max-width: 340px; }
 
-  /* Grid — 4 columns */
   .team-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 28px;
@@ -758,7 +727,7 @@ body {
   .modal-img { height: 280px; }
 }
 
-/* ── 2XL: 1536px+ (large desktop) ── */
+/* 1536px+ */
 @media (min-width: 1536px) {
   .container { max-width: 1400px; }
 

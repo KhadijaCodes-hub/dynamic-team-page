@@ -1,14 +1,8 @@
-// ══════════════════════════════════════════
-//  main.js — Dynamic Team Page
-//  Fetches from: /api/team  (Node.js server)
-// ══════════════════════════════════════════
+let allMembers = [];      
+let activeRole = 'all';    
+let searchQuery = '';     
 
-// ── State ──────────────────────────────────
-let allMembers = [];       // full data from API
-let activeRole = 'all';    // current filter
-let searchQuery = '';      // current search
-
-// ── DOM references ──────────────────────────
+// DOM references 
 const teamGrid      = document.getElementById('teamGrid');
 const noResult      = document.getElementById('noResult');
 const searchInput   = document.getElementById('searchInput');
@@ -17,9 +11,7 @@ const modalOverlay  = document.getElementById('modalOverlay');
 const modalClose    = document.getElementById('modalClose');
 const modalInner    = document.getElementById('modalInner');
 
-// ══════════════════════════════════════════
-//  1. FETCH DATA FROM API
-// ══════════════════════════════════════════
+//  FETCH DATA FROM API
 async function fetchTeam() {
   showSkeletons(8);   // show loading skeletons first
 
@@ -31,8 +23,8 @@ async function fetchTeam() {
     }
 
     const json = await response.json();
-    allMembers = json.data;         // store globally
-    renderCards(allMembers);        // display all cards
+    allMembers = json.data;         
+    renderCards(allMembers);        
 
   } catch (error) {
     console.error('Error fetching team data:', error);
@@ -44,9 +36,7 @@ async function fetchTeam() {
   }
 }
 
-// ══════════════════════════════════════════
-//  2. RENDER CARDS
-// ══════════════════════════════════════════
+//  RENDER CARDS
 function renderCards(members) {
   teamGrid.innerHTML = '';   // clear
 
@@ -63,7 +53,7 @@ function renderCards(members) {
   });
 }
 
-// ── Build single card element ──────────────
+// Build single card element
 function createCard(member, index) {
   const card = document.createElement('div');
   card.className = 'team-card';
@@ -97,18 +87,15 @@ function createCard(member, index) {
     </div>
   `;
 
-  // Click card → open modal
   card.addEventListener('click', () => openModal(member));
 
   return card;
 }
 
-// ══════════════════════════════════════════
-//  3. FILTER BY ROLE
-// ══════════════════════════════════════════
+// FILTER BY ROLE
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
-    // Update active button
+
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
@@ -117,15 +104,13 @@ filterBtns.forEach(btn => {
   });
 });
 
-// ══════════════════════════════════════════
-//  4. SEARCH BY NAME
-// ══════════════════════════════════════════
+// SEARCH BY NAME
 searchInput.addEventListener('input', (e) => {
   searchQuery = e.target.value.trim().toLowerCase();
   applyFilters();
 });
 
-// ── Apply both filter + search together ───
+// Apply both filter + search together 
 function applyFilters() {
   let filtered = allMembers;
 
@@ -144,9 +129,7 @@ function applyFilters() {
   renderCards(filtered);
 }
 
-// ══════════════════════════════════════════
-//  5. MODAL — Full Profile Popup
-// ══════════════════════════════════════════
+// MODAL — Full Profile Popup
 function openModal(member) {
   modalInner.innerHTML = `
     <img
@@ -196,9 +179,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
 
-// ══════════════════════════════════════════
-//  6. LOADING SKELETONS
-// ══════════════════════════════════════════
+//  LOADING SKELETONS
 function showSkeletons(count) {
   teamGrid.innerHTML = '';
 
@@ -218,7 +199,5 @@ function showSkeletons(count) {
   }
 }
 
-// ══════════════════════════════════════════
 //  INIT — Run on page load
-// ══════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', fetchTeam);

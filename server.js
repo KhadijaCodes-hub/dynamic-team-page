@@ -1,6 +1,4 @@
 // server.js — Node.js + Express Backend
-// Run: node server.js  →  open http://localhost:3000
-
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -8,21 +6,18 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-// Serve static files (HTML, CSS, JS) from /public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Allow JSON body parsing for POST/PUT
 app.use(express.json());
 
-// ─── HELPER: read JSON file ───────────────────────────────
 function readTeam() {
   const data = fs.readFileSync(path.join(__dirname, 'team.json'), 'utf-8');
   return JSON.parse(data);
 }
 
-// ─── API ROUTES ───────────────────────────────────────────
+// API ROUTES 
 
-// GET all team members  →  /api/team
+// GET all team members  
 app.get('/api/team', (req, res) => {
   try {
     const team = readTeam();
@@ -32,7 +27,7 @@ app.get('/api/team', (req, res) => {
   }
 });
 
-// GET single member by ID  →  /api/team/:id
+// GET single member by ID  
 app.get('/api/team/:id', (req, res) => {
   const team = readTeam();
   const member = team.find(m => m.id === parseInt(req.params.id));
@@ -40,8 +35,7 @@ app.get('/api/team/:id', (req, res) => {
   res.json({ success: true, data: member });
 });
 
-// GET filter by role  →  /api/team?role=Developer
-// (already works with GET /api/team, handled on frontend, but here's server-side too)
+// GET filter by role  
 app.get('/api/team/filter/:role', (req, res) => {
   const team = readTeam();
   const role = req.params.role.toLowerCase();
@@ -51,6 +45,6 @@ app.get('/api/team/filter/:role', (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`✅ Server running at http://localhost:${PORT}`);
-  console.log(`📡 API endpoint: http://localhost:${PORT}/api/team`);
+  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`API endpoint: http://localhost:${PORT}/api/team`);
 });
